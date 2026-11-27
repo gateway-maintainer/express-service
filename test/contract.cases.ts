@@ -50,5 +50,26 @@ export const contractCases: ContractCase[] = [
     path: "/not-a-route",
     expectedStatus: 404,
     expectedBody: { error: "not found" }
-  }
+  },
+  {
+    name: "GET /orders with bracketed statuses returns active and trial orders",
+    method: "GET",
+    path: "/orders?status[]=active&status[]=trial",
+    expectedStatus: 200,
+    expectedBody: { orders: orders.filter((order) => order.status === "active" || order.status === "trial") }
+  },
+  {
+    name: "GET /invoices? filter[status]=paid returns paid invoices",
+    method: "GET",
+    path: "/invoices?filter[status]=paid",
+    expectedStatus: 200,
+    expectedBody: { invoices:invoices.filter((invoices) => invoices.status === "paid") }
+  },
+{
+  name: "GET / returns 404 JSON",
+  method: "GET",
+  path: "/",
+  expectedStatus: 404,
+  expectedBody: { error: "not found" }
+},
 ];
