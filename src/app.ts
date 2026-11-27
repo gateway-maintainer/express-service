@@ -13,6 +13,6 @@ app.use("/orders", ordersRouter);
 app.use("/invoices", invoicesRouter);
 app.use("/files", filesRouter);
 
-app.all("/*", (_req, res) => {
+app.all("/*splat", (_req, res) => {
   res.status(404).json({ error: "not found" });
 });
