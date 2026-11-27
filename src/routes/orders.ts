@@ -4,7 +4,7 @@ import { orders } from "../data.js";
 export const ordersRouter = Router();
 
 ordersRouter.get("/", (req, res) => {
-  const raw = req.query.status;
+  const raw = req.query.status ?? req.query["status[]"];
   if (raw === undefined) {
     res.json({ orders });
     return;

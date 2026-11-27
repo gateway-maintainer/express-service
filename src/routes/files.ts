@@ -8,8 +8,8 @@ const dataDir = fileURLToPath(new URL("../../data", import.meta.url));
 export const filesRouter = Router();
 
 filesRouter.get("/*filepath", async (req, res) => {
-  const params = req.params as Record<string, string | undefined>;
-  const requested = typeof params[0] === "string" ? params[0] : "";
+  const segments = (req.params as Record<string, string[] | undefined>).filepath ?? [];
+  const requested = segments.join("/");
   const resolved = path.resolve(dataDir, requested);
   if (resolved === dataDir) {
     res.status(404).json({ error: "not found" });
