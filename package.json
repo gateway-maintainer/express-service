@@ -10,7 +10,8 @@
     "build": "tsc",
     "test": "vitest run",
     "audit:prod": "npm audit --omit=dev",
-    "measure:startup": "npm run build && node scripts/measure-startup.mjs"
+    "measure:startup": "npm run build && node scripts/measure-startup.mjs",
+    "test:image": "node scripts/check-image.mjs"
   },
   "dependencies": {
     "express": "5.3.0"

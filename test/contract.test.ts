@@ -7,7 +7,7 @@ describe("contract", () => {
   it.each(contractCases)(
     "$name",
     async ({ method, path, expectedStatus, expectedBody }) => {
-      const response = await request(app)[method.toLowerCase() as "get"](path);
+      const response = await request(process.env.TARGET_URL || app)[method.toLowerCase() as "get"](path);
       expect(response.status).toBe(expectedStatus);
       if (typeof expectedBody === "string") {
         expect(response.text).toBe(expectedBody);
