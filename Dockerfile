@@ -13,7 +13,6 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
-COPY data ./data
 
 EXPOSE 3000
 
