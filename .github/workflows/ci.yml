@@ -19,7 +19,6 @@ jobs:
         include:
           - { arch: amd64, mode: native, runner: ubuntu-24.04 }
           - { arch: arm64, mode: native, runner: ubuntu-24.04-arm }
-          - { arch: arm64, mode: emulated, runner: ubuntu-24.04 }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -29,7 +28,5 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - if: matrix.mode == 'emulated'
-        uses: docker/setup-qemu-action@v4
       - run: docker build --platform linux/${{ matrix.arch }} -t ledger-gateway:ci .
       - run: npm run test:image -- ledger-gateway:ci
